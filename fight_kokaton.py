@@ -109,7 +109,6 @@ class Beam:
             self.rct.move_ip(self.vx, self.vy)
             screen.blit(self.img, self.rct)    
 
-
 class Bomb:
     """
     爆弾に関するクラス
@@ -139,6 +138,23 @@ class Bomb:
             self.vy *= -1
         self.rct.move_ip(self.vx, self.vy)
         screen.blit(self.img, self.rct)
+
+
+class Explosion:
+    """
+    爆発エフェクトを実施するためのクラス
+    """
+
+    def __init__(self, bomb: Bomb):
+        self.img = [pg.image.load("fig/explosion.gif"),pg.transform.flip(self.img1, True, True)]  # 上下左右反転
+        self.rct = self.img[0].get_rect()
+        self.rct.center = bomb.rct.center
+        self.life = 100
+
+    def update(self, screen: pg.Surface):
+        self.life -= 1
+        if self.life >= 0:
+            screen.blit(self.img[self.life // 50 % 2], self.rct)
 
 
 def main():
