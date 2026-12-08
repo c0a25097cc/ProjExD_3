@@ -158,7 +158,8 @@ class Explosion:
         引数で渡された爆弾の位置に専用のExplosion画像を設定する
         引数 bomb：爆発（撃ち落された）した爆弾（Bombインスタンス）
         """
-        self.img = [pg.image.load("fig/explosion.gif"),pg.transform.flip(pg.image.load("fig/explosion.gif"), True, True)]  # 上下左右反転
+        self.exp_img = pg.image.load("fig/explosion.gif")
+        self.img = [self.exp_img ,pg.transform.flip(self.exp_img, True, True)]  # 上下左右反転
         self.rct = self.img[0].get_rect()
         self.rct.center = bomb.rct.center
         self.life = 100
