@@ -146,15 +146,23 @@ class Explosion:
     """
 
     def __init__(self, bomb: Bomb):
-        self.img = [pg.image.load("fig/explosion.gif"),pg.transform.flip(self.img1, True, True)]  # 上下左右反転
+        """
+        引数で渡された爆弾の位置に専用のExplosion画像を設定する
+        引数 bomb：爆発（撃ち落された）した爆弾（Bombインスタンス）
+        """
+        self.img = [pg.image.load("fig/explosion.gif"),pg.transform.flip(pg.image.load("fig/explosion.gif"), True, True)]  # 上下左右反転
         self.rct = self.img[0].get_rect()
         self.rct.center = bomb.rct.center
         self.life = 100
 
     def update(self, screen: pg.Surface):
+        """
+        爆弾画像を時間で交互に切り替え，画面に転送する
+        引数 screen：画面Surface
+        """
         self.life -= 1
         if self.life >= 0:
-            screen.blit(self.img[self.life // 50 % 2], self.rct)
+            screen.blit(self.img[self.life // 25 % 2], self.rct)
 
 
 def main():
@@ -165,6 +173,7 @@ def main():
     # bomb = Bomb((255, 0, 0), 10)
     bombs = [ Bomb((255, 0, 0), 10) for _ in range(NUM_OF_BOMBS) ]
     beam = None  # ゲーム初期化時にはビームは存在しない
+    exps = []
     clock = pg.time.Clock()
     tmr = 0
     while True:
@@ -191,11 +200,17 @@ def main():
             if beam is not None:
                 if beam.rct.colliderect(bomb.rct):
                     beam = None
+                    exps.append(Explosion(bomb))
                     bombs[i] = None
                     bird.change_img(6, screen)
                     pg.display.update()
 
         bombs = [ bomb for bomb in bombs if bomb is not None ]
+
+        exps = [ exp for exp in exps if exp.life > 0 ]
+
+        for exp in exps:
+            exp.update(screen)
 
         key_lst = pg.key.get_pressed()
         bird.update(key_lst, screen)
